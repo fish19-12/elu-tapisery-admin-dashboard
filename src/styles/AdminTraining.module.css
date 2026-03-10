@@ -1,0 +1,167 @@
+/* =========================
+   ADMIN TRAINING PAGE
+   ========================= */
+
+.sectionTitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #0f172a;
+}
+
+/* =========================
+   UPLOAD CARD
+   ========================= */
+
+.uploadCard {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+  margin-bottom: 3rem;
+  border: 1px solid #e2e8f0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form input,
+.form textarea {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form input:focus,
+.form textarea:focus {
+  border-color: #3b82f6;
+}
+
+.form textarea {
+  resize: none;
+  min-height: 100px;
+}
+
+.form button {
+  padding: 0.9rem;
+  border-radius: 12px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.form button:hover {
+  background: #2563eb;
+}
+
+/* =========================
+   COURSE GRID
+   ========================= */
+
+.courseSection {
+  margin-top: 2rem;
+}
+
+.stateText {
+  color: #64748b;
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.video {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.cardContent {
+  padding: 1.2rem;
+}
+
+.cardContent h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+}
+
+.cardContent p {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+/* file input */
+
+.fileLabel {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 6px;
+}
+
+.fileLabel input {
+  padding: 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+/* thumbnail */
+
+.thumbnail {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* course meta */
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+/* delete button */
+
+.deleteBtn {
+  margin-top: 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.deleteBtn:hover {
+  background: #dc2626;
+}

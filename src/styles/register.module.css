@@ -1,0 +1,250 @@
+.page {
+  padding: 1.5rem;
+  background: #f8fafc;
+}
+
+/* HEADER */
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ================= NEW BUTTON ================= */
+
+.newBtn {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: black;
+  padding: 0.75rem 1.4rem;
+  border-radius: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.newBtn:hover {
+  transform: translateY(-3px);
+}
+
+/* ================= STATS MOBILE SCROLL ================= */
+
+.statsGrid {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+
+.statsGrid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.statsGrid::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.statCard {
+  flex: 0 0 160px;
+  background: white;
+  padding: 1.2rem;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.statCard h3 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.statCard span {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* ================= CONTROLS ================= */
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.controls input,
+.controls select {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.85rem;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  outline: none;
+  transition: 0.2s;
+}
+
+.controls input:focus,
+.controls select:focus {
+  border-color: #f59e0b;
+}
+
+/* Export Button */
+
+.exportBtn {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 0.85rem 1.2rem;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.exportBtn:hover {
+  background: #15803d;
+  transform: translateY(-3px);
+}
+
+/* ================= STUDENT GRID ================= */
+
+.grid {
+  display: grid;
+  gap: 1.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* CARD */
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 1.8rem;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* CARD HEADER */
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.cardHeader h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* STATUS */
+
+.status {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.pending {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* INFO */
+
+.info p {
+  margin: 0.4rem 0;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+/* ACTIONS */
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+.actions button {
+  border: none;
+  padding: 0.6rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.2s ease;
+  background: #f1f5f9;
+}
+
+.actions button:hover {
+  background: #e2e8f0;
+}
+
+/* Delete */
+
+.actions button:last-child {
+  background: #ef4444;
+  color: white;
+}
+
+.actions button:last-child:hover {
+  background: #dc2626;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

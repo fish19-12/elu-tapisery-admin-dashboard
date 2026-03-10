@@ -1,0 +1,155 @@
+import { useEffect, useState } from "react";
+import AdminLayout from "../components/AdminLayout";
+import styles from "../styles/gallery.module.css";
+import api from "../services/api";
+import { FiUpload, FiTrash2 } from "react-icons/fi";
+import { toast } from "react-toastify";
+import { motion, AnimatePresence } from "framer-motion";
+
+export default function Gallery() {
+  const [images, setImages] = useState([]);
+  const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [loadingImages, setLoadingImages] = useState(true);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [deletingId, setDeletingId] = useState(null);
+
+  useEffect(() => {
+    fetchImages();
+  }, []);
+
+  const fetchImages = async () => {
+    try {
+      setLoadingImages(true);
+      const { data } = await api.get("/gallery");
+      setImages(data);
+    } catch {
+      toast.error("Failed to load images");
+    } finally {
+      setLoadingImages(false);
+    }
+  };
+
+  const handleFileChange = (e) => {
+    const selected = e.target.files[0];
+    if (!selected) return;
+
+    setFile(selected);
+    setPreview(URL.createObjectURL(selected));
+  };
+
+  const handleUpload = async () => {
+    if (!file) return toast.warning("Select an image");
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    try {
+      await api.post("/gallery", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+        onUploadProgress: (progressEvent) => {
+          const percent = Math.round(
+            (progressEvent.loaded * 100) / progressEvent.total,
+          );
+          setUploadProgress(percent);
+        },
+      });
+
+      toast.success("Uploaded successfully");
+
+      setFile(null);
+      setPreview(null);
+      setUploadProgress(0);
+      fetchImages();
+    } catch {
+      toast.error("Upload failed");
+    }
+  };
+
+  const handleDelete = async (id) => {
+    setDeletingId(id);
+
+    try {
+      await api.delete(`/gallery/${id}`);
+      setImages((prev) => prev.filter((img) => img._id !== id));
+      toast.success("Deleted successfully");
+    } catch {
+      toast.error("Delete failed");
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  return (
+    <AdminLayout title="Gallery">
+      <div className={styles.page}>
+        <h2 className={styles.title}>Gallery Management</h2>
+
+        {/* Modern Upload Card */}
+        <div className={styles.uploadCard}>
+          <label htmlFor="fileInput" className={styles.selectBtn}>
+            <FiUpload size={18} />
+            <span>Select Image</span>
+          </label>
+
+          <input
+            id="fileInput"
+            type="file"
+            accept="image/*"
+            onChange={handleFileChange}
+            hidden
+          />
+
+          {preview && (
+            <div className={styles.preview}>
+              <img src={preview} alt="preview" />
+
+              <button onClick={handleUpload}>
+                {uploadProgress > 0
+                  ? `Uploading ${uploadProgress}%`
+                  : "Upload Image"}
+              </button>
+
+              {uploadProgress > 0 && (
+                <div className={styles.progressBar}>
+                  <div
+                    className={styles.progressFill}
+                    style={{ width: `${uploadProgress}%` }}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Image Grid */}
+        <div className={styles.grid}>
+          {loadingImages
+            ? Array(6)
+                .fill(0)
+                .map((_, i) => <div key={i} className={styles.skeleton}></div>)
+            : images.map((img) => (
+                <AnimatePresence key={img._id}>
+                  <motion.div
+                    className={styles.imageCard}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <img src={img.imageUrl} alt="gallery" />
+
+                    <button
+                      onClick={() => handleDelete(img._id)}
+                      className={styles.deleteBtn}
+                    >
+                      {deletingId === img._id ? "..." : <FiTrash2 size={16} />}
+                    </button>
+                  </motion.div>
+                </AnimatePresence>
+              ))}
+        </div>
+      </div>
+    </AdminLayout>
+  );
+}
