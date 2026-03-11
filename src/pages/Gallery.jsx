@@ -10,9 +10,23 @@ export default function Gallery() {
   const [images, setImages] = useState([]);
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
+  const [carModel, setCarModel] = useState("");
   const [loadingImages, setLoadingImages] = useState(true);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [deletingId, setDeletingId] = useState(null);
+
+  const carModels = [
+    "Land Cruiser",
+    "Prado",
+    "Rav4",
+    "Corolla",
+    "Vitz",
+    "Sportage",
+    "Tucson",
+    "Jetour",
+    "Ford",
+    "BYD",
+  ];
 
   useEffect(() => {
     fetchImages();
@@ -40,9 +54,11 @@ export default function Gallery() {
 
   const handleUpload = async () => {
     if (!file) return toast.warning("Select an image");
+    if (!carModel) return toast.warning("Select car model");
 
     const formData = new FormData();
     formData.append("image", file);
+    formData.append("carModel", carModel);
 
     try {
       await api.post("/gallery", formData, {
@@ -59,7 +75,9 @@ export default function Gallery() {
 
       setFile(null);
       setPreview(null);
+      setCarModel("");
       setUploadProgress(0);
+
       fetchImages();
     } catch {
       toast.error("Upload failed");
@@ -85,20 +103,35 @@ export default function Gallery() {
       <div className={styles.page}>
         <h2 className={styles.title}>Gallery Management</h2>
 
-        {/* Modern Upload Card */}
+        {/* Upload Card */}
         <div className={styles.uploadCard}>
-          <label htmlFor="fileInput" className={styles.selectBtn}>
-            <FiUpload size={18} />
-            <span>Select Image</span>
-          </label>
+          <div className={styles.uploadControls}>
+            <label htmlFor="fileInput" className={styles.selectBtn}>
+              <FiUpload size={18} />
+              <span>Select Image</span>
+            </label>
 
-          <input
-            id="fileInput"
-            type="file"
-            accept="image/*"
-            onChange={handleFileChange}
-            hidden
-          />
+            <input
+              id="fileInput"
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
+              hidden
+            />
+
+            <select
+              className={styles.modelSelect}
+              value={carModel}
+              onChange={(e) => setCarModel(e.target.value)}
+            >
+              <option value="">Select Car Model</option>
+              {carModels.map((model) => (
+                <option key={model} value={model}>
+                  {model}
+                </option>
+              ))}
+            </select>
+          </div>
 
           {preview && (
             <div className={styles.preview}>
@@ -138,6 +171,8 @@ export default function Gallery() {
                     transition={{ duration: 0.3 }}
                   >
                     <img src={img.imageUrl} alt="gallery" />
+
+                    <span className={styles.modelTag}>{img.carModel}</span>
 
                     <button
                       onClick={() => handleDelete(img._id)}
