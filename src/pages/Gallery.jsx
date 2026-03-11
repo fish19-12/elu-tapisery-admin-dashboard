@@ -48,13 +48,34 @@ export default function Gallery() {
     const selected = e.target.files[0];
     if (!selected) return;
 
+    if (!carModel) {
+      toast.info("🚗 Please select a car model before choosing an image", {
+        position: "top-center",
+        autoClose: 2500,
+      });
+      return;
+    }
+
     setFile(selected);
     setPreview(URL.createObjectURL(selected));
   };
 
   const handleUpload = async () => {
-    if (!file) return toast.warning("Select an image");
-    if (!carModel) return toast.warning("Select car model");
+    if (!carModel) {
+      toast.info("🚗 Please select a car model first", {
+        position: "top-center",
+        autoClose: 2500,
+      });
+      return;
+    }
+
+    if (!file) {
+      toast.warning("🖼 Please select an image", {
+        position: "top-center",
+        autoClose: 2500,
+      });
+      return;
+    }
 
     const formData = new FormData();
     formData.append("image", file);
@@ -71,7 +92,7 @@ export default function Gallery() {
         },
       });
 
-      toast.success("Uploaded successfully");
+      toast.success("✅ Image uploaded successfully");
 
       setFile(null);
       setPreview(null);
@@ -103,22 +124,8 @@ export default function Gallery() {
       <div className={styles.page}>
         <h2 className={styles.title}>Gallery Management</h2>
 
-        {/* Upload Card */}
         <div className={styles.uploadCard}>
           <div className={styles.uploadControls}>
-            <label htmlFor="fileInput" className={styles.selectBtn}>
-              <FiUpload size={18} />
-              <span>Select Image</span>
-            </label>
-
-            <input
-              id="fileInput"
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              hidden
-            />
-
             <select
               className={styles.modelSelect}
               value={carModel}
@@ -131,13 +138,30 @@ export default function Gallery() {
                 </option>
               ))}
             </select>
+
+            <label htmlFor="fileInput" className={styles.selectBtn}>
+              <FiUpload size={18} />
+              Select Image
+            </label>
+
+            <input
+              id="fileInput"
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
+              hidden
+            />
           </div>
+
+          <p className={styles.helper}>
+            Select a car model before uploading an image
+          </p>
 
           {preview && (
             <div className={styles.preview}>
               <img src={preview} alt="preview" />
 
-              <button onClick={handleUpload}>
+              <button onClick={handleUpload} className={styles.uploadBtn}>
                 {uploadProgress > 0
                   ? `Uploading ${uploadProgress}%`
                   : "Upload Image"}
@@ -155,7 +179,6 @@ export default function Gallery() {
           )}
         </div>
 
-        {/* Image Grid */}
         <div className={styles.grid}>
           {loadingImages
             ? Array(6)
